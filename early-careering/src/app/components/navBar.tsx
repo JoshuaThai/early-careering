@@ -83,17 +83,20 @@ export function NavBar({session}: NavBarProps){
                 className={styles.menuIcon} 
                 size="lg"/>
             </button>
-            <nav className={styles.nav}>
+            <nav className={styles.nav} style ={{display: !session ? "flex" : "none"}}>
+                {/* You gotta remove those below to fix the CSS animations. */}
                 {/* Home - About */}
                 {/* style ={{display: !session ? "flex" : "none"}}  */}
                 {/* Dashboard - FAQS */}
                 {/* style ={{display: session ? "flex" : "none"}} */}
-                <a href="/" style ={{display: !session ? "flex" : "none"}}>Home</a>
-                <a href="/features" style ={{display: !session ? "flex" : "none"}}>Features</a>
-                <a href="/about" style ={{display: !session ? "flex" : "none"}}>About</a>
-                <a href="/dashboard" style ={{display: session ? "flex" : "none"}}>Dashboard</a>
-                <a href="/contact" style ={{display: session ? "flex" : "none"}}>Contact</a>
-                <a href="/faqs" style ={{display: session ? "flex" : "none"}}>FAQs</a>
+                <a href="/">Home</a>
+                <a href="/features">Features</a>
+                <a href="/about">About</a>
+            </nav>
+            <nav className={styles.nav} style ={{display: session ? "flex" : "none"}}>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/contact">Contact</a>
+                <a href="/faqs">FAQs</a>
             </nav>
             {!session ? <LoginButton /> : <ProfileButton session ={session} /> }
             {/* <LoginButton showLogin={!session} /> */}

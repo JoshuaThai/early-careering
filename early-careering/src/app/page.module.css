@@ -26,6 +26,7 @@
 }
 
 .nav a{
+    
     font-size: 22px;
     font-weight: 300;
     color: var(--foreground);
@@ -124,7 +125,7 @@
 }
 @media (max-width: 868px){
     .nav{
-        display: none;
+        display: none !important;
     }
     .loginButton{
         display: none;

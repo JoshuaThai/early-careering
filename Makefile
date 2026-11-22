@@ -10,4 +10,4 @@ start:
 	cd early-careering && npm run start
 
 dev:
-	npm run dev
+	cd early-careering && npm run dev
