@@ -269,7 +269,7 @@
 .addJobContainer{
     display: none; /* Hidden by default */
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     position: fixed; /* Stay in place */
     z-index: 1; /* Sit on top */
     left: 0;
@@ -292,7 +292,9 @@
 /* The modal box/content, which is a form */
 .addJobContent{
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center; */
     margin-top: 10px;
     border: 1px solid red;
 }
@@ -338,6 +340,55 @@
 }
 .companyAndTitle{
     /* display: flex; */
+}
+
+/* Other remaining job information besides Job Title & Company Name */
+.otherJobInfo{
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 75%;
+}
+
+.applicationInfoContainer{
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.applicationInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.addJobHeadings{
+    color: black;
+    font-size: 36px;
+}
+
+.addJobButtons{
+    display: flex;
+    justify-content: space-between;
+    width: 25%;
+    margin-bottom: 10px;
+    button{
+        font-size: 36px;
+        &:hover{
+            cursor: pointer;
+        }
+    }
+    button[type="submit"]{
+        background-color: #1F8D04;
+    }
+}
+
+.wrongLogo{
+    background-color: gainsboro;
+    justify-content: center;
 }
 
 @media (max-width: 1500px) {
