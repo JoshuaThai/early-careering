@@ -7,6 +7,7 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /test-results/
+*.env
 
 # Ignore all VS Code project-specific settings by default
 .vscode/*
