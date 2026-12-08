@@ -19,13 +19,18 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 sh 'npm ci'
+                dir('early-careering') {
+                    sh 'npm ci'
+                }
                 sh 'npx playwright install chromium'
             }
         }
 
         stage('Build Next.js') {
             steps {
-                sh 'make build'
+                dir('early-careering') {
+                    sh 'npm run build'
+                }
             }
         }
 
