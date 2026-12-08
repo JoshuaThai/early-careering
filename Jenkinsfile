@@ -12,13 +12,13 @@ pipeline {
 
     environment {
         CI = 'true'
-        DB_HOST = 'mysql'
-        DB_PORT = '3306'
-        DB_NAME = 'earlycareering_test'
-        
-        DB_LOGIN = credentials('earlycareering-test-db')
-        DB_USER = "${DB_LOGIN_USR}"
-        DB_PASSWORD = "${DB_LOGIN_PSW}"
+        // DB_HOST = 'mysql'
+        // DB_PORT = '3306'
+        // DB_NAME = 'earlycareering_test'
+
+        // DB_LOGIN = credentials('earlycareering-test-db')
+        // DB_USER = "${DB_LOGIN_USR}"
+        // DB_PASSWORD = "${DB_LOGIN_PSW}"
         BETTER_AUTH_URL = 'http://localhost:3000'
     }
 
@@ -30,11 +30,11 @@ pipeline {
             }
         }
 
-        stage('Run Database Migrations') {
-            steps {
-                sh 'npx drizzle-kit migrate'
-            }
-        }
+        // stage('Run Database Migrations') {
+        //     steps {
+        //         sh 'npx drizzle-kit migrate'
+        //     }
+        // }
 
         stage('Build Next.js') {
             steps {
