@@ -12,11 +12,13 @@ pipeline {
 
     environment {
         CI = 'true'
-        DB_HOST = "${process.env.DB_HOST}"
-        DB_PORT = "${process.env.DB_PORT}"
-        DB_NAME = "${process.env.DB_NAME}"
-        DB_USER = "${process.env.DB_USER}"
-        DB_PASSWORD = "${process.env.DB_PASSWORD}"
+        DB_HOST = 'mysql'
+        DB_PORT = '3306'
+        DB_NAME = 'earlycareering_test'
+        
+        DB_LOGIN = credentials('earlycareering-test-db')
+        DB_USER = "${DB_LOGIN_USR}"
+        DB_PASSWORD = "${DB_LOGIN_PSW}"
         BETTER_AUTH_URL = 'http://localhost:3000'
     }
 
