@@ -11,3 +11,24 @@ start:
 
 dev:
 	cd early-careering && npm run dev
+
+# Docker Commmands	
+
+up:
+	docker compose up --build -d 
+
+down:
+	docker compose down
+
+start:
+	docker compose start
+
+stop:
+	docker compose stop
+
+# Playwright Tests
+test:
+	npx playwright test
+
+report:
+	npx playwright show-report
