@@ -22,7 +22,7 @@ pipeline {
                 dir('early-careering') {
                     sh 'npm ci'
                 }
-                sh 'npx playwright install chromium'
+                sh 'npx playwright install'
             }
         }
 
