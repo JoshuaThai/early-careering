@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { addJobApplication } from "../utils/addJobUtils";
+import { revalidatePath } from "next/cache";
 
 type JobInput = Omit<Parameters<typeof addJobApplication>[0], "userId">;
 
@@ -23,4 +24,8 @@ export async function createJobAction(data: JobInput) {
     ...data,
     userId: session.user.id,
   });
+
+  // Reloads the table without reloading page.
+  revalidatePath("/dashboard")
+  
 }
