@@ -9,7 +9,9 @@ test.describe('HomePage UI', () =>{
         await page.goto('http://localhost:3000');
     });
 
-    test('Hero Section exists', async() =>{
+    test('Hero Section exists',{
+        tag : '@smoke',
+    }, async() =>{
         await expect(homepage.heroTitle).toBeVisible();
         await expect(homepage.heroText).toBeVisible();
         await expect(homepage.heroButton).toBeVisible();
