@@ -37,4 +37,27 @@ test.describe('HomePage UI', () =>{
         await expect(homepage.confusionImgModal).toBeVisible();
         await expect(homepage.confusionImgInModal).toBeVisible();
     });
+
+    test('Core Features Section Exist', {
+        tag: '@smoke'
+    }, async() =>{
+        await expect(homepage.coreFeaturesTitle).toBeVisible();
+        await expect(homepage.trackJobAppBox).toBeVisible();
+        await expect(homepage.analyzeJobBox).toBeVisible();
+        await expect(homepage.exportJobBox).toBeVisible();
+        await expect(homepage.viewAllFeaturesButton).toBeVisible();
+    });
+
+    test('View All Features redirects you to Features Page', {
+        tag: '@regression'
+    }, async({page}) =>{
+        await expect(homepage.coreFeaturesTitle).toBeVisible();
+        await expect(homepage.trackJobAppBox).toBeVisible();
+        await expect(homepage.analyzeJobBox).toBeVisible();
+        await expect(homepage.exportJobBox).toBeVisible();
+        await expect(homepage.viewAllFeaturesButton).toBeVisible();
+
+        await homepage.viewAllFeaturesButton.click();
+        await expect(page).toHaveURL("http://localhost:3000/features");
+    });
 })

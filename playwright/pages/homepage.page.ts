@@ -11,6 +11,12 @@ export class HomePage {
     readonly confusionImg: Locator;
     readonly confusionImgModal: Locator;
     readonly confusionImgInModal: Locator;
+    // Core Features Section
+    readonly coreFeaturesTitle: Locator;
+    readonly trackJobAppBox: Locator;
+    readonly exportJobBox: Locator;
+    readonly analyzeJobBox: Locator;
+    readonly viewAllFeaturesButton: Locator;
 
     constructor(page: Page){
         this.page = page;
@@ -25,5 +31,11 @@ export class HomePage {
         this.confusionImg = this.page.getByRole('img', { name: 'Confusion', exact: true});
         this.confusionImgModal = this.page.locator('div').filter({ hasText: 'X' }).nth(5);
         this.confusionImgInModal = this.page.getByRole('img', { name: 'Confusion' }).first();
+        
+        this.coreFeaturesTitle = this.page.getByRole('heading', { name: 'Core Features' });
+        this.trackJobAppBox = this.page.locator('div').filter({ hasText: 'Track Job' }).nth(2);
+        this.analyzeJobBox = this.page.locator('div').filter({ hasText: 'Analyze Job Search using' }).nth(2);
+        this.exportJobBox = this.page.locator('div').filter({ hasText: 'Export Job Search DataWant to' }).nth(2);
+        this.viewAllFeaturesButton = this.page.getByRole('button', { name: 'View all Features Here →' });
     }
 }
