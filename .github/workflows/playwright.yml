@@ -19,6 +19,8 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
       - name: Build Docker Image
+        env:
+          DB_Password: ${{ secrets.DB_PASSWORD }}
         run: make up
       - name: Run Playwright tests
         run: npx playwright test
