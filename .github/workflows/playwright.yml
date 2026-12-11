@@ -22,7 +22,7 @@ jobs:
         env:
           DB_USER: earlycareering_ci
           DB_NAME: earlycareering_test
-          DB_Password: ${{ secrets.DB_PASSWORD }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           DB_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: make up
       - name: Run Playwright tests
