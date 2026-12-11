@@ -24,6 +24,7 @@ jobs:
           DB_NAME: earlycareering_test
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           DB_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
         run: make up
       - name: Run Playwright tests
         run: npx playwright test

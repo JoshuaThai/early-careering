@@ -22,14 +22,13 @@ services:
     build: ./early-careering
     ports:
       - "127.0.0.1:3000:3000"
-    env_file:
-      - ./early-careering/.env
     environment:
       DB_HOST: db
       DB_PORT: "3306"
       DB_NAME: earlycareering
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_USER: ${DB_USER:?Set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET}
       BETTER_AUTH_URL: http://localhost:3000
     depends_on:
       db:
