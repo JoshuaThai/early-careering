@@ -12,9 +12,7 @@ test.describe('HomePage UI', () =>{
     test('Hero Section exists',{
         tag : '@smoke',
     }, async() =>{
-        await expect(homepage.heroTitle).toBeVisible();
-        await expect(homepage.heroText).toBeVisible();
-        await expect(homepage.heroButton).toBeVisible();
+        await homepage.heroSectionExists();
     });
 
     test('Hero Section button navigates to Login page', async({page}) =>{
@@ -41,23 +39,21 @@ test.describe('HomePage UI', () =>{
     test('Core Features Section Exist', {
         tag: '@smoke'
     }, async() =>{
-        await expect(homepage.coreFeaturesTitle).toBeVisible();
-        await expect(homepage.trackJobAppBox).toBeVisible();
-        await expect(homepage.analyzeJobBox).toBeVisible();
-        await expect(homepage.exportJobBox).toBeVisible();
-        await expect(homepage.viewAllFeaturesButton).toBeVisible();
+        await homepage.coreFeaturesExists();
     });
 
     test('View All Features redirects you to Features Page', {
         tag: '@regression'
     }, async({page}) =>{
-        await expect(homepage.coreFeaturesTitle).toBeVisible();
-        await expect(homepage.trackJobAppBox).toBeVisible();
-        await expect(homepage.analyzeJobBox).toBeVisible();
-        await expect(homepage.exportJobBox).toBeVisible();
-        await expect(homepage.viewAllFeaturesButton).toBeVisible();
+        await homepage.coreFeaturesExists();
 
         await homepage.viewAllFeaturesButton.click();
         await expect(page).toHaveURL("http://localhost:3000/features");
+    });
+
+    test('Bottom Call-To-Action section exists', {
+        tag: '@regression'
+    }, async()=>{
+        await homepage.callToActionExists();
     });
 })
