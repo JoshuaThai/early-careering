@@ -7,6 +7,7 @@ import { Lato } from "next/font/google";
 import "../globals.css";
 
 const lato = Lato({
+  subsets: ["latin"],
   variable: "--lato",
   weight: ["400", "700"],
 });

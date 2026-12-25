@@ -102,11 +102,13 @@ export function AddJobModal({modalVisible, setModalVisible}:{modalVisible: boole
                     }}>X</button>
                     <div className={styles.addJobModalTitle}>
                         <h1>Add a Job</h1>
-                        <hr style={{color: "black", 
-                            width:"50%", 
+                        <p className={styles.modalCaption}>Enter your job details to start 
+                            tracking this application.</p>
+                        <hr style={{
+                            width:"85%", 
                             height:"4px",
                             border: "none",
-                            backgroundColor: "grey"}} />
+                            backgroundColor: "#E5E7EB"}} />
                     </div>
                 </div>
                 {/* The Add Job Form*/}
@@ -121,44 +123,56 @@ export function AddJobModal({modalVisible, setModalVisible}:{modalVisible: boole
                     resetForm();
                 }}
                 >
-                    {/* First section with logo upload and questions
-                    that ask for company name and job title */}
+                    
+                    {/* First section with logo upload*/}
                     <div className={styles.companyAndTitleContainer}>
                         {/* Add an image or logo.dev element here
                         so user can add the logo image of the company 
                         they are applying for */}
                         <CompanyLogo domain={companyWebsite} />
-                        <div className={styles.companyAndTitle}>
-                            <label htmlFor="company-name">Company Name</label>
-                            <br />
-                            <br />
-                            <input type="text" id="company-name" 
-                            name="company-name" title="company-name"
-                            value={companyName}
-                            onChange={(e) =>{
-                                setCompanyName(e.currentTarget.value)
-                            }} required></input>
-                            <br/>
-                            <br/>
+                    </div>
+                    {/* Second Section with Company Title, Job Name, Job Location
+                    and Job Description*/}
+                    <div className={styles.companyAndTitle}>
+                        <label htmlFor="company-name"
+                        className="required-fields">Company Name</label>
+                        <br />
+                        <br />
+                        <input type="text" id="company-name" 
+                        name="company-name" title="company-name"
+                        value={companyName}
+                        onChange={(e) =>{
+                            setCompanyName(e.currentTarget.value)
+                        }} required></input>
+                        <br/>
+                        <br/>
 
-                            <label htmlFor="job-title">Job Title</label>
-                            <br />
-                            <br />
-                            <input type="text" id="job-title" 
-                            name="job-title" title="job-title"
-                            value={jobTitle}
-                            onChange={(e) =>{
-                                setJobTitle(e.currentTarget.value)
-                            }} required></input>
-                            <br/>
-                            <br/>
-                            <div className={styles.wrongLogo}
-                            style={{display: companyWebsite === "" ? "none" : "flex"}}>
-                                <p 
-                                style={{color:"red"}
-                                }>Wrong Logo? Click here to fix!</p>
-                            </div>
-                        </div>
+                        <label htmlFor="job-title" 
+                        className="required-fields">Job Title</label>
+                        <br />
+                        <br />
+                        <input type="text" id="job-title" 
+                        name="job-title" title="job-title"
+                        value={jobTitle}
+                        onChange={(e) =>{
+                            setJobTitle(e.currentTarget.value)
+                        }} required></input>
+                        <br/>
+                        <br/>
+                        <label 
+                        htmlFor="location" className="required-fields">Job Location</label>
+                        <br />
+                        <br />
+                        <input type="text" id="location" 
+                        name="location" title="location"
+                        value={location}
+                        onChange={(e) => setLocation(e.currentTarget.value)}></input>
+                        {/* <div className={styles.wrongLogo}
+                        style={{display: companyWebsite === "" ? "none" : "flex"}}>
+                            <p 
+                            style={{color:"red"}
+                            }>Wrong Logo? Click here to fix!</p>
+                        </div> */}
                     </div>
                     <div className={styles.otherJobInfo}>
                         <label htmlFor="job-description">Description</label>
@@ -271,18 +285,7 @@ export function AddJobModal({modalVisible, setModalVisible}:{modalVisible: boole
                                     </select>
                                     <br/>
                                     <br/>
-                                    {/* Location field only show if the user
-                                     selects In-Person/Hybrid for location type */}
-                                    <label 
-                                    htmlFor="location">Location</label>
-                                    <br />
-                                    <br />
-                                    <input type="text" id="location" 
-                                    name="location" title="location"
-                                    value={location}
-                                    onChange={(e) => setLocation(e.currentTarget.value)}></input>
-                                    <br/>
-                                    <br/>
+
                                 </div>
                             </div>
                             <br/>
@@ -322,6 +325,7 @@ export function AddJobModal({modalVisible, setModalVisible}:{modalVisible: boole
                         <br/>
                         <br/>
                     </div>
+                    
                     <div className={styles.addJobButtons}>
                         <button type="reset">Clear All</button>
                         <button type="submit">Submit</button>

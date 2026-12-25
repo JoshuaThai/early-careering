@@ -266,6 +266,7 @@
     }
 }
 
+/* Add Job Modal */
 .addJobContainer{
     display: none; /* Hidden by default */
     justify-content: center;
@@ -284,9 +285,14 @@
 .addJobModal{
     /* border: 5px solid white; */
     background-color: white;
-    width: 75%;
+    width: 50%;
     border-radius: 12px;
     overflow: hidden;
+}
+
+.modalCaption{
+    text-wrap: pretty;
+    margin-block: 20px;
 }
 
 /* The modal box/content, which is a form */
@@ -340,6 +346,8 @@
 }
 .companyAndTitle{
     /* display: flex; */
+    border: 1px solid red;
+    width: 95%;
 }
 
 /* Other remaining job information besides Job Title & Company Name */
