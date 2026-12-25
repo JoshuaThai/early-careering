@@ -52,8 +52,17 @@ test.describe('HomePage UI', () =>{
     });
 
     test('Bottom Call-To-Action section exists', {
-        tag: '@regression'
+        tag: '@smoke'
     }, async()=>{
         await homepage.callToActionExists();
+    });
+
+    test('Bottom Call-To-Action button redirects you to login page', {
+        tag: '@regression'
+    }, async({page})=>{
+        await homepage.callToActionExists();
+
+        await homepage.tryItNowButton.click();
+        await expect(page).toHaveURL('http://localhost:3000/login');
     });
 })
